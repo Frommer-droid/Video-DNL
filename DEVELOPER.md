@@ -105,7 +105,7 @@ ID `mbpgngcedlmeedobnkgeonndhelbjknp` задаётся полем `key` в `exte
 
 - `Build_Tools/payload.json` фиксирует версию/URL/SHA-256 Python embeddable, пакеты и предпочтительные пути `ffmpeg`/`node`.
 - `Build_Tools/build_payload.ps1` скачивает Python 3.12.10 embeddable, проверяет SHA-256, ставит в него `pip` и `yt-dlp[default]`, копирует `ffmpeg.exe` и `node.exe`, расширение, helper и документацию в `Build_Tools/payload`.
-- `Build_Tools/build_installer.ps1` запускает `ISCC.exe` из Inno Setup 6 (стандартные пути установки; на машине владельца — `D:\dev\tools\Inno Setup 6`) и создаёт `dist\Video-DNL-Setup-<version>.exe`.
+- `Build_Tools/build_installer.ps1` запускает `ISCC.exe` из Inno Setup 6 (путь задаётся параметром `-ISCC` или переменной `INNO_SETUP_ISCC`, иначе берётся стандартный путь установки) и создаёт `dist\Video-DNL-Setup-<version>.exe`.
 - `Build_Tools/installer/Video-DNL.iss` — русский мастер, выбор папки, `D:\Apps`/`C:\Apps` по умолчанию, регистрация host, uninstaller, открытие `chrome://extensions` и папки расширения.
 - `register-host.ps1` пишет `native-manifest.json` с абсолютным путём к `helper\run-helper.cmd` и ключи HKCU для Chrome/Яндекс Браузера. При удалении проверяет, что ключ указывает на этот manifest, и не трогает чужую установку.
 - `stop-helper.ps1` перед обновлением останавливает только процессы, чей executable находится внутри папки установки.

@@ -3,6 +3,7 @@ param(
     [string]$Version = "",
     [string]$OutputDir = "",
     [string]$CacheDir = "",
+    [string]$ISCC = "",
     [switch]$SkipPayload
 )
 
@@ -29,8 +30,10 @@ if (-not $SkipPayload) {
     }
 }
 
-$isccCandidates = @(
-    "D:\dev\tools\Inno Setup 6\ISCC.exe",
+$isccCandidates = @()
+if ($ISCC) { $isccCandidates += $ISCC }
+if ($env:INNO_SETUP_ISCC) { $isccCandidates += $env:INNO_SETUP_ISCC }
+$isccCandidates += @(
     (Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"),
     (Join-Path $env:ProgramFiles "Inno Setup 6\ISCC.exe"),
     (Join-Path $env:LOCALAPPDATA "Programs\Inno Setup 6\ISCC.exe")

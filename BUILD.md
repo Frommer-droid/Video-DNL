@@ -25,7 +25,7 @@ Video-DNL — Chromium-расширение Manifest V3 и локальный he
 - Python 3.12 для сборки payload и тестов.
 - Node.js 24 для тестов и вложения `node.exe`.
 - `ffmpeg` в `C:\ffmpeg\bin` или в `PATH`.
-- Inno Setup 6: `ISCC.exe` в стандартном пути установки (на машине владельца — `D:\dev\tools\Inno Setup 6`).
+- Inno Setup 6: `ISCC.exe`. Путь задаётся параметром `-ISCC` или переменной `INNO_SETUP_ISCC`; иначе используется стандартный путь установки.
 
 ## Сборка установщика
 
