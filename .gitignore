@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Helper runtime
+helper/native-manifest.json
+helper/*.log
+helper/.venv/
+
+# Node / test tooling
+node_modules/
+package-lock.json
+tools/.playwright/
+tools/smoke-output/
+
+# Build artifacts
+dist/
+Build_Tools/payload/
+*.crx
+*.pem
+*.part
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Local secrets (never commit)
+*.secret

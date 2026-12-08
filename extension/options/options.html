@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video-DNL — настройки</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="page-brand">
+        <img src="../icons/icon48.png" width="34" height="34" alt="" />
+        <div>
+          <h1>Video-DNL</h1>
+          <p>Настройки загрузчика</p>
+        </div>
+      </div>
+      <span id="version" class="version"></span>
+    </header>
+
+    <main>
+      <section id="helper" class="panel">
+        <div class="panel-head">
+          <h2>Помощник</h2>
+          <button id="checkHelper" class="button button-ghost button-small" type="button">
+            Проверить
+          </button>
+        </div>
+
+        <div class="helper-row">
+          <span id="helperDot" class="dot"></span>
+          <span id="helperStatusText" class="helper-text">Проверка…</span>
+        </div>
+
+        <dl class="facts">
+          <div>
+            <dt>Версия помощника</dt>
+            <dd id="helperVersion">—</dd>
+          </div>
+          <div>
+            <dt>Версия yt-dlp</dt>
+            <dd id="ytdlpVersion">—</dd>
+          </div>
+          <div>
+            <dt>ffmpeg</dt>
+            <dd id="ffmpegVersion">—</dd>
+          </div>
+          <div>
+            <dt>JavaScript</dt>
+            <dd id="jsRuntime">—</dd>
+          </div>
+        </dl>
+
+        <div class="actions">
+          <button id="updateYtdlp" class="button" type="button">Обновить yt-dlp</button>
+          <span id="updateStatus" class="inline-status"></span>
+        </div>
+
+        <div id="installBox" class="install-box" hidden>
+          <p id="installText">Помощник не установлен.</p>
+          <div class="command-row">
+            <code id="installCommand">install-helper.ps1</code>
+            <button id="copyCommand" class="button button-ghost button-small" type="button">
+              Копировать
+            </button>
+          </div>
+          <p class="muted small">
+            После установки нажмите «Проверить» и перезагрузите расширение на странице
+            <code>chrome://extensions</code>.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Загрузки</h2>
+
+        <label class="field">
+          <span>Папка загрузок</span>
+          <input id="outputDir" type="text" spellcheck="false" placeholder="Загрузки\Video-DNL" />
+        </label>
+
+        <label class="field">
+          <span>ffmpeg</span>
+          <input id="ffmpegPath" type="text" spellcheck="false" placeholder="Автоопределение" />
+        </label>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>Формат по умолчанию</span>
+            <select id="defaultMode">
+              <option value="video">Видео</option>
+              <option value="audio">Аудио</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Качество по умолчанию</span>
+            <select id="defaultQuality">
+              <option value="best">Лучшее</option>
+              <option value="2160">2160p · 4K</option>
+              <option value="1440">1440p · 2K</option>
+              <option value="1080">1080p</option>
+              <option value="720">720p</option>
+              <option value="480">480p</option>
+              <option value="360">360p</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Формат аудио</span>
+            <select id="audioFormat">
+              <option value="mp3">MP3</option>
+              <option value="m4a">M4A</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Контейнер видео</span>
+            <select id="mergeFormat">
+              <option value="mp4">MP4</option>
+              <option value="mkv">MKV</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Видео из плейлиста</span>
+            <input id="playlistLimit" type="number" min="1" max="500" step="1" />
+          </label>
+        </div>
+
+        <label class="check">
+          <input id="notifyOnDone" type="checkbox" />
+          <span>Уведомлять о завершении загрузки</span>
+        </label>
+
+        <div class="actions">
+          <button id="save" class="button button-primary" type="button">Сохранить</button>
+          <button id="reset" class="button button-ghost" type="button">Сбросить</button>
+          <span id="saveStatus" class="inline-status"></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>История</h2>
+          <button id="clearHistory" class="button button-ghost button-small" type="button">
+            Очистить историю
+          </button>
+        </div>
+        <p id="historyCount" class="muted"></p>
+        <div class="actions">
+          <button id="openFolder" class="button button-ghost" type="button">Открыть папку загрузок</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

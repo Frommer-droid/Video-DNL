@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Video-DNL — загрузчик видео",
+  "short_name": "Video-DNL",
+  "version": "0.2.4",
+  "description": "Скачивает видео и аудио с YouTube и других сайтов через локальный помощник yt-dlp.",
+  "minimum_chrome_version": "105",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr7eaQE8otlrRdKRGAh6zoe2C0nAijoG+cmmD+4cl0fKnZoDUvQ8TxhWJ1UsvGrGNuP0e4Ro65xvQy6l/yUXailkI3NXOuZXpQublxkadXC/XbKkRsDmbXYxb//4DNqv76LKDc8ASba/kdhKhM+sai0BEfhIUiS+2dZOeUnXP1pFAxsq5/LgpisHOCpE2z+tELzxW47YkFwpUBFjK00zUOC5rX7yOSm3tjSnrL7az0Ytz069DjUVHAhaa9X+CCURIv6tkmfvbLQECh9BK+1fwPcsPMtOa4g372ulnFFM34ZzoTLIM9RbLxZf4oOAf+wTuKVvb4hudSxe5nJT+Fp/zuQIDAQAB",
+  "permissions": [
+    "activeTab",
+    "clipboardWrite",
+    "nativeMessaging",
+    "notifications",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Video-DNL",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  }
+}
+
+
+
+
